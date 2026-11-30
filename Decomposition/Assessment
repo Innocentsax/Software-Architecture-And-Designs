@@ -1,0 +1,136 @@
+Designing a Modular Financial Transaction Report Engine Using Decomposition
+You are tasked with building a financial transaction reporting system. A common anti-pattern is to write a single large class that parses data, performs calculations, and formats the output. You must avoid this by strictly decomposing the system into specialized components.
+
+Requirements
+
+Part 1: Data Transfer Objects
+
+Create the following static nested classes to encapsulate data:
+
+Transaction
+
+Fields: String id, String description, double amount, String currency
+
+Constructor to initialize all fields
+
+Getter methods for all fields
+
+ProcessedTransaction
+
+Fields: String id, String description, double originalAmount, String originalCurrency, double convertedAmount, Category category, double fee, double netAmount
+
+Constructor to initialize all fields
+
+Getter methods for all fields
+
+Category (Enum)
+
+Values: INCOME, EXPENSE, TRANSFER
+
+Part 2: Decomposed Component - Parser
+
+Create a static nested class TransactionParser:
+
+Method: List<Transaction> parse(List<String> rawRecords)
+
+Logic: Each string is formatted as "ID,Description,Amount,Currency" (e.g., "TX001,Salary,5000.00,USD").
+
+If a record is malformed (does not contain exactly 4 comma-separated parts) or the amount is not a valid number, it must be skipped, and a warning must be printed to standard error: "Malformed record skipped: [record]"
+
+Return a list of successfully parsed Transaction objects.
+
+Part 3: Decomposed Component - Categorizer
+
+Create a static nested class TransactionCategorizer:
+
+Method: Category categorize(Transaction transaction)
+
+Logic: Categorize based on the description (case-insensitive contains match):
+
+If description contains "salary" or "dividend" -> INCOME
+
+If description contains "rent" or "groceries" or "coffee" -> EXPENSE
+
+If description contains "transfer" or "wire" -> TRANSFER
+
+If no match is found, default to EXPENSE
+
+Part 4: Decomposed Component - Currency Converter
+
+Create a static nested class CurrencyConverter:
+
+Method: double convertToBaseCurrency(double amount, String sourceCurrency)
+
+Logic: The base currency is EUR. Apply the following static conversion rates:
+
+"EUR" -> 1.0
+
+"USD" -> 0.85
+
+"GBP" -> 1.15
+
+For any other currency, apply a generic rate of 0.50
+
+Round the result to two decimal places using Math.round(value * 100.0) / 100.0
+
+Part 5: Decomposed Component - Fee Calculator
+
+Create a static nested class FeeCalculator:
+
+Method: double calculateFee(Category category, double convertedAmount)
+
+Logic: Apply fees based on the category of the converted amount:
+
+INCOME -> 0.0% fee
+
+EXPENSE -> 2.0% fee
+
+TRANSFER -> 1.5% fee
+
+Round the result to two decimal places
+
+Part 6: Decomposed Component - Report Formatter
+
+Create a static nested class ReportFormatter:
+
+Method: String format(List<ProcessedTransaction> transactions)
+
+Logic: Generate a Markdown formatted table.
+
+Header row: | ID | Description | Original | Converted (EUR) | Category | Fee | Net |
+
+Separator row: |---|---|---|---|---|---|---|
+
+Data rows: Format all numeric values to exactly two decimal places (e.g., String.format("%.2f", value))
+
+Append a final summary row at the bottom of the table: | | TOTAL | | [Total Converted] | | [Total Fee] | [Total Net] |
+
+Return the complete string including newline characters
+
+Part 7: Orchestration
+
+Inside the main method of the Exercise class:
+
+Instantiate exactly one instance of each component (Parser, Categorizer, Converter, FeeCalculator, Formatter).
+
+Define the following raw input data:
+
+text
+
+"TX001,Monthly Salary,5000.00,USD"
+"TX002,Office Rent Payment,1200.00,EUR"
+"INVALID RECORD"
+"TX003,Investment Dividend,150.50,USD"
+"TX004,Wire to Savings Account,300.00,GBP"
+"TX005,Local Coffee Shop,NOT_A_NUMBER,EUR"
+Execute the pipeline: Parse -> Iterate and Categorize/Convert/Calculate Fee -> Build ProcessedTransaction list -> Format.
+
+Print the final formatted report to standard output.
+
+Constraints
+
+You are strictly forbidden from placing parsing logic inside the categorizer, fee logic inside the converter, or formatting logic inside the main method.
+
+Each class must have exactly one responsibility.
+
+No component should hold mutable state regarding the transactions between method calls; they must be stateless utilities.
