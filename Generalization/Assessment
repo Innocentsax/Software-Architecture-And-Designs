@@ -1,0 +1,119 @@
+Building a Generic Data Processing Framework Using Generalisation
+You are tasked with building a generic data processing framework that can handle different types of data sources. The framework must process data through a standardised pipeline while allowing customisation at each stage.
+
+Requirements
+
+Part 1: Interface Definitions
+
+Create the following interfaces in a package named framework:
+
+Validator<T> - A generic interface for validating data of type T. It must declare:
+
+A method boolean validate(T data) that returns true if the data is valid
+
+Transformer<T, R> - A generic interface for transforming data from type T to type R. It must declare:
+
+A method R transform(T data) that converts the input data to the output type
+
+DataSink<R> - A generic interface for writing processed data. It must declare:
+
+A method void write(R data) that writes the data to an output destination
+
+A method void close() that releases any resources held by the sink
+
+Part 2: Abstract Base Class
+
+Create an abstract class AbstractDataProcessor<T, R> that implements a processing pipeline using the Template Method pattern. The class must have:
+
+A generic type parameter T representing the input data type
+
+A generic type parameter R representing the output data type
+
+Protected fields for a Validator<T>, Transformer<T, R>, and DataSink<R>
+
+A constructor that accepts these three components
+
+A public final R process(T data) method that executes the following pipeline:
+
+Call a protected abstract method T preProcess(T data) to allow subclass customisation before validation
+
+Validate the data using the validator; if validation fails, throw a custom DataValidationException with a descriptive message
+
+Call a protected abstract method T sanitize(T data) to allow subclass customisation after validation
+
+Transform the data using the transformer
+
+Call a protected abstract method R postProcess(R data) to allow subclass customisation after transformation
+
+Write the result to the data sink
+
+Return the processed result
+
+A public void shutdown() method that safely closes the data sink
+
+Part 3: Custom Exception
+
+Create a checked exception DataValidationException that extends Exception and provides both a message-only constructor and a message-with-cause constructor.
+
+Part 4: Concrete Implementation
+
+Create a concrete class CsvDataProcessor that extends AbstractDataProcessor<String, List<String[]>>:
+
+The constructor must accept the validator, transformer, and data sink
+
+The preProcess method must trim the input string and remove any trailing newline characters
+
+The sanitize method must replace any tab characters with a single space
+
+The postProcess method must filter out any empty rows from the resulting list
+
+Part 5: Supporting Classes
+
+Create the following supporting classes:
+
+CsvValidator implementing Validator<String>:
+
+Validation passes if the string is non-null, non-empty after trimming, and contains at least one comma
+
+CsvTransformer implementing Transformer<String, List<String[]>>:
+
+Split the input by newline characters
+
+Split each line by comma
+
+Return the resulting list of string arrays
+
+ConsoleDataSink implementing DataSink<List<String[]>>:
+
+The write method must print each row on a separate line with values separated by a pipe character
+
+The close method must print "Data sink closed"
+
+Part 6: Demonstration Class
+
+Create a class DataProcessingDemo with a main method that:
+
+Creates an instance of CsvDataProcessor with appropriate validator, transformer, and sink
+
+Processes the following multi-line CSV data:
+
+text
+
+"  John,Doe,30\n  Jane,Smith,25\n  ,,\n  Bob,Johnson,40\n"
+Prints the returned processed data (row count and first row values)
+
+Calls shutdown on the processor
+
+Attempts to process invalid data (null) and catches the DataValidationException, printing its message
+
+Constraints
+
+All generic type parameters must be properly specified
+
+The Template Method pattern must be correctly implemented with the final method preventing override
+
+No implementation details should leak into the abstract class; all specific behaviour must be in subclasses
+
+Proper exception handling must be demonstrated
+
+The code must compile without warnings
