@@ -3,15 +3,11 @@ public class Simple_Factory {
     public static void main(String[] args) {
 
            Knife k1 = Factory.Craete_Knives("Steak_Knife");
-
-        
         k1.Indentify();
         k1.Sharpening();
         k1.Packaging();
     }
 }
-
-
 
 interface Knife {
 
@@ -19,8 +15,6 @@ interface Knife {
     void Sharpening();  // Method to sharpen the knife
     void Packaging();   // Method to package the knife
 }
-
-
 
 class Chef_Knife implements Knife {
 
@@ -37,8 +31,6 @@ class Chef_Knife implements Knife {
     }
 }
 
-
-
 class Steak_Knife implements Knife {
 
     public void Indentify() {
@@ -53,8 +45,6 @@ class Steak_Knife implements Knife {
         System.out.println("The Steak_knife is packaged");
     }
 }
-
-
 
 class Factory {
 
