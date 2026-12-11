@@ -1,6 +1,3 @@
-
-
-
 // Subject Interface
 interface Image {
     void display();
@@ -41,7 +38,6 @@ class ProxyImage implements Image {
     }
 }
 
-
 public class Heavy_Object {
 
         public static void main(String[] args) {
@@ -56,5 +52,4 @@ public class Heavy_Object {
         image1.display();
             
         }
-    
 }
