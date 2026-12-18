@@ -3,7 +3,6 @@ interface Command {
     void unexecute(); 
 }
 
-
 class ConcreteCommand implements Command {
     private Receiver receiver;
 
@@ -52,7 +51,6 @@ class Invoker {
             System.out.println("No command to undo!");
     }
 }
-
 
 public class CommandDemo{
 
