@@ -2,7 +2,6 @@ interface Command {
     void execute();
     void unexecute(); 
 }
-
 class ConcreteCommand implements Command {
     private Receiver receiver;
 
@@ -20,7 +19,6 @@ class ConcreteCommand implements Command {
         receiver.undoAction();
     }
 }
-
 class Receiver {
     public void action() {
         System.out.println("Receiver: Performing an action...");
