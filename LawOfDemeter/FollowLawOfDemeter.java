@@ -17,8 +17,6 @@ class Cleaner {
 }
 
 class Car {
-
-  
     private Engine engine = new Engine();
 
     public void drive() {
@@ -37,9 +35,7 @@ class Car {
     }
 
     public void allowDriver(Driver driver) {
-
         // Rule 3: A method can call methods on objects passed as parameters
-      
         driver.sit();
     }
 
