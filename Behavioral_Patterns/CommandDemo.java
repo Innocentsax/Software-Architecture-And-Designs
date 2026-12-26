@@ -55,13 +55,8 @@ public class CommandDemo{
 public static void main(String[] args) {
   
         Receiver r = new Receiver();
-
-
         Command c = new ConcreteCommand(r);
-
         Invoker w = new Invoker();
-
-       
         w.setCommand(c);
 
         w.executeCommand();
